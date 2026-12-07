@@ -1,217 +1,906 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Mundo del Fútbol</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+    <title>Élite Mundial | Clubes de Fútbol Internacionales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald para encabezados deportivos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        pitch: {
+                            950: '#040d08',
+                            900: '#07170e',
+                            800: '#0c2417',
+                            700: '#133824',
+                        },
+                        emerald: {
+                            450: '#10b981',
+                            550: '#059669',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
         }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f2f5;
-            color: #222;
-        }
-
-        header {
-            background: #063b27;
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
-
-        header h1 {
-            font-size: 38px;
-            margin-bottom: 10px;
-        }
-
-        nav {
-            background: #092e20;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #42e88a;
-        }
-
-        .portada {
-            background: linear-gradient(#0008, #0008),
-            url("https://images.unsplash.com/photo-1522778119026-d647f0596c20");
-            background-size: cover;
-            background-position: center;
-            height: 350px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-        }
-
-        .portada h2 {
-            font-size: 42px;
-        }
-
-        .contenedor {
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        .equipos {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 25px;
-            margin-top: 30px;
-        }
-
-        .tarjeta {
-            background: white;
-            width: 250px;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px #0002;
-            transition: 0.3s;
-        }
-
-        .tarjeta:hover {
-            transform: translateY(-8px);
-        }
-
-        .tarjeta img {
-            width: 120px;
-            height: 120px;
-            object-fit: contain;
-            margin-bottom: 15px;
-        }
-
-        .tarjeta h3 {
-            color: #063b27;
-            margin-bottom: 10px;
-        }
-
-        .informacion {
-            background: white;
-            padding: 35px;
-            margin: 30px auto;
-            max-width: 900px;
-            border-radius: 12px;
-            line-height: 1.7;
-            text-align: left;
-        }
-
-        footer {
-            background: #063b27;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 30px;
-        }
-    </style>
+    </script>
 </head>
+<body class="bg-pitch-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
 
-<body>
+    <!-- Fondo decorativo tipo césped y luces de estadio -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Patrón de franjas sutiles de cancha -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#07170e_50%,#040d08_50%)] bg-[length:120px_100%] opacity-60"></div>
+        <!-- Resplandor superior de reflectores -->
+        <div class="absolute -top-40 left-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute -top-40 right-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+    </div>
 
-    <header>
-        <h1>⚽ EL MUNDO DEL FÚTBOL</h1>
-        <p>Conoce a los equipos más importantes del mundo</p>
+    <!-- Barra de Navegación -->
+    <header class="relative z-10 border-b border-emerald-900/50 bg-pitch-950/80 backdrop-blur-md sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/30">
+                    <i data-lucide="trophy" class="w-6 h-6 text-gold-400"></i>
+                </div>
+                <div>
+                    <span class="font-display text-2xl font-bold tracking-wider uppercase text-white block leading-none">
+                        Élite <span class="text-gold-400">Fútbol</span>
+                    </span>
+                    <span class="text-xs text-emerald-400/80 font-medium tracking-widest uppercase">Enciclopedia de Clubes</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <span class="flex items-center gap-1.5 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    12 Clubes Legendarios
+                </span>
+                <span class="text-slate-600">|</span>
+                <span class="text-slate-400">UEFA & CONMEBOL</span>
+            </div>
+        </div>
     </header>
 
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#equipos">Equipos</a>
-        <a href="#historia">Historia</a>
-    </nav>
+    <!-- Sección Hero -->
+    <section class="relative z-10 pt-12 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-700/50 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-6 shadow-sm">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-gold-400"></i>
+            Historia, Gloria y Pasión Mundial
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white mb-4">
+            Los Gigantes del <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-300 to-gold-400">Fútbol Mundial</span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+            Explora la historia, los templos sagrados, las leyendas inmortales y los trofeos que coronan a los clubes más emblemáticos de Europa y Sudamérica.
+        </p>
 
-    <section class="portada" id="inicio">
-        <div>
-            <h2>La pasión del fútbol</h2>
-            <p>Una pasión que une al mundo entero</p>
+        <!-- Barra de Búsqueda y Filtros -->
+        <div class="max-w-4xl mx-auto bg-pitch-900/90 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-emerald-800/60 shadow-2xl">
+            <div class="flex flex-col md:flex-row gap-3">
+                <!-- Input de búsqueda -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-5 h-5 text-emerald-400/70 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar club, país, estadio o leyenda..." 
+                        class="w-full pl-11 pr-10 py-3 bg-pitch-950 border border-emerald-800/70 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Botones de filtro -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 justify-center">
+                    <button data-filter="all" class="filter-btn active px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap bg-emerald-600 text-white shadow-md shadow-emerald-950">
+                        Todos (<span id="count-all">12</span>)
+                    </button>
+                    <button data-filter="Europa" class="filter-btn px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap bg-pitch-950 text-slate-300 hover:bg-pitch-800 border border-emerald-800/50">
+                        🇪🇺 Europa (<span id="count-europa">6</span>)
+                    </button>
+                    <button data-filter="Sudamérica" class="filter-btn px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap bg-pitch-950 text-slate-300 hover:bg-pitch-800 border border-emerald-800/50">
+                        🌎 Sudamérica (<span id="count-sudamerica">6</span>)
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="contenedor" id="equipos">
-        <h2>Equipos destacados</h2>
-        <p>Estos son algunos de los clubes más reconocidos del fútbol.</p>
-
-        <div class="equipos">
-
-            <div class="tarjeta">
-                <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg">
-                <h3>Real Madrid</h3>
-                <p>País: España</p>
-                <p>Estadio: Santiago Bernabéu</p>
+    <!-- Contenido Principal: Cuadrícula de Equipos -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Contador de resultados -->
+        <div class="flex items-center justify-between mb-6 text-sm text-slate-400">
+            <p id="resultsStatus">Mostrando <span class="text-white font-semibold">12</span> clubes destacados</p>
+            <div class="flex items-center gap-2 text-xs text-gold-400/90">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
+                <span>Haz clic en un club para ver su ficha completa</span>
             </div>
-
-            <div class="tarjeta">
-                <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg">
-                <h3>FC Barcelona</h3>
-                <p>País: España</p>
-                <p>Estadio: Spotify Camp Nou</p>
-            </div>
-
-            <div class="tarjeta">
-                <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg">
-                <h3>Manchester City</h3>
-                <p>País: Inglaterra</p>
-                <p>Estadio: Etihad Stadium</p>
-            </div>
-
-            <div class="tarjeta">
-                <img src="https://upload.wikimedia.org/wikipedia/en/8/8f/FC_Bayern_München_logo_%282024%29.svg">
-                <h3>Bayern Múnich</h3>
-                <p>País: Alemania</p>
-                <p>Estadio: Allianz Arena</p>
-            </div>
-
-            <div class="tarjeta">
-                <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg">
-                <h3>Liverpool</h3>
-                <p>País: Inglaterra</p>
-                <p>Estadio: Anfield</p>
-            </div>
-
-            <div class="tarjeta">
-                <img src="https://upload.wikimedia.org/wikipedia/en/3/35/Arsenal_FC.svg">
-                <h3>Arsenal</h3>
-                <p>País: Inglaterra</p>
-                <p>Estadio: Emirates Stadium</p>
-            </div>
-
         </div>
-    </section>
 
-    <section class="informacion" id="historia">
-        <h2>¿Qué es el fútbol?</h2>
-        <p>
-            El fútbol es uno de los deportes más populares del mundo.
-            Se juega entre dos equipos de once jugadores y su objetivo
-            es marcar goles en la portería del equipo contrario.
-        </p>
+        <!-- Grid de Tarjetas -->
+        <div id="clubsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Las tarjetas se inyectan dinámicamente vía JS -->
+        </div>
 
-        <p>
-            Los equipos representan ciudades, países y comunidades.
-            Sus aficionados los apoyan en cada partido, creando una
-            gran pasión por este deporte.
-        </p>
-    </section>
+        <!-- Estado vacío cuando no hay coincidencias -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-pitch-900/60 rounded-3xl border border-emerald-800/40">
+            <div class="w-16 h-16 rounded-full bg-pitch-800 flex items-center justify-center mx-auto mb-4 text-emerald-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white uppercase mb-2">No se encontraron clubes</h3>
+            <p class="text-slate-400 max-w-md mx-auto mb-6">No hay ningún equipo que coincida con tu búsqueda o filtro actual.</p>
+            <button id="resetFiltersBtn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+                Restablecer filtros
+            </button>
+        </div>
+    </main>
 
-    <footer>
-        <p>⚽ El Mundo del Fútbol | 2026</p>
-        <p>Todos los derechos reservados</p>
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-emerald-900/50 bg-pitch-950/90 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shield" class="w-5 h-5 text-emerald-500"></i>
+                <span class="font-display font-semibold text-slate-200 tracking-wide uppercase">Élite Fútbol Internacional</span>
+            </div>
+            <p class="text-center sm:text-right text-xs text-slate-500">
+                Datos históricos y palmarés de referencia • Diseñado para amantes del deporte rey.
+            </p>
+        </div>
     </footer>
 
+    <!-- Modal de Detalles del Club -->
+    <div id="clubModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+        <!-- Backdrop oscuro -->
+        <div id="modalBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Contenedor del Modal -->
+        <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-pitch-900 border border-emerald-700/60 rounded-3xl shadow-2xl text-slate-100">
+            <!-- Cabecera dinámica del modal -->
+            <div id="modalHeaderBanner" class="relative p-6 sm:p-8 border-b border-emerald-800/60 overflow-hidden">
+                <!-- Decoración de color del club -->
+                <div id="modalGlow" class="absolute -right-10 -top-10 w-64 h-64 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+                
+                <button id="closeModalBtn" aria-label="Cerrar ventana" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-pitch-950/80 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center border border-emerald-700/50 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
+                    <!-- Escudo grande SVG -->
+                    <div id="modalCrest" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center bg-pitch-950/80 rounded-2xl p-3 border border-emerald-700/50 shadow-xl">
+                    </div>
+
+                    <div class="text-center sm:text-left flex-1">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                            <span id="modalConfederation" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-700/50"></span>
+                            <span id="modalLeague" class="px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-400 border border-gold-500/30"></span>
+                        </div>
+                        <h2 id="modalClubName" class="font-display text-3xl sm:text-4xl font-bold uppercase text-white tracking-tight"></h2>
+                        <p id="modalNickname" class="text-emerald-300/90 font-medium text-sm mt-1 italic"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuerpo del Modal -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Historia / Descripción -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> Identidad e Historia
+                    </h4>
+                    <p id="modalHistory" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <!-- Datos Clave en Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-pitch-950/80 p-3.5 rounded-2xl border border-emerald-800/40">
+                        <span class="text-xs text-slate-400 block mb-1">País / Ciudad</span>
+                        <span id="modalLocation" class="font-semibold text-sm text-white"></span>
+                    </div>
+                    <div class="bg-pitch-950/80 p-3.5 rounded-2xl border border-emerald-800/40">
+                        <span class="text-xs text-slate-400 block mb-1">Fundación</span>
+                        <span id="modalFounded" class="font-semibold text-sm text-white"></span>
+                    </div>
+                    <div class="bg-pitch-950/80 p-3.5 rounded-2xl border border-emerald-800/40">
+                        <span class="text-xs text-slate-400 block mb-1">Estadio</span>
+                        <span id="modalStadium" class="font-semibold text-sm text-white"></span>
+                    </div>
+                    <div class="bg-pitch-950/80 p-3.5 rounded-2xl border border-emerald-800/40">
+                        <span class="text-xs text-slate-400 block mb-1">Capacidad</span>
+                        <span id="modalCapacity" class="font-semibold text-sm text-emerald-400"></span>
+                    </div>
+                </div>
+
+                <!-- Colores y Leyenda -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Colores Oficiales -->
+                    <div class="bg-pitch-950/80 p-4 rounded-2xl border border-emerald-800/40 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-bold tracking-wider block mb-1">Colores Oficiales</span>
+                            <span id="modalColorsText" class="text-sm font-medium text-white"></span>
+                        </div>
+                        <div id="modalColorSwatches" class="flex items-center -space-x-2"></div>
+                    </div>
+
+                    <!-- Leyenda Destacada -->
+                    <div class="bg-gradient-to-r from-pitch-950 to-emerald-950/40 p-4 rounded-2xl border border-gold-500/30 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 text-gold-400">
+                            <i data-lucide="star" class="w-5 h-5 fill-gold-400"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gold-400 uppercase font-bold tracking-wider block">Máxima Leyenda</span>
+                            <span id="modalLegend" class="text-sm sm:text-base font-bold text-white"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Palmarés Destacado -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-3 flex items-center gap-1.5">
+                        <i data-lucide="award" class="w-4 h-4"></i> Palmarés Principal
+                    </h4>
+                    <div id="modalTrophies" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Trofeos inyectados dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Datos e Interactividad -->
+    <script>
+        /**
+         * Base de datos de clubes de fútbol internacionales destacados
+         * Incluye equipos de Europa (UEFA) y Sudamérica (CONMEBOL)
+         */
+        const clubsData = [
+            {
+                id: "real-madrid",
+                name: "Real Madrid CF",
+                nickname: "Los Merengues / La Casa Blanca",
+                confederation: "Europa",
+                league: "LaLiga (España)",
+                country: "España",
+                city: "Madrid",
+                founded: 1902,
+                stadium: "Santiago Bernabéu",
+                capacity: "85,000 esp.",
+                colorsText: "Blanco y Dorado",
+                colorsHex: ["#FFFFFF", "#FBBF24", "#1E3A8A"],
+                crestPattern: "diagonal",
+                mainTrophyBadge: "15 UEFA Champions League",
+                legend: "Alfredo Di Stéfano / Cristiano Ronaldo",
+                history: "Reconocido por la FIFA como el Mejor Club del Siglo XX. Es la institución más laureada en la historia de la Copa de Europa, sinónimo de remontadas épicas y mística ganadora.",
+                trophies: [
+                    { name: "UEFA Champions League", count: 15, tier: "gold" },
+                    { name: "LaLiga Española", count: 36, tier: "emerald" },
+                    { name: "Mundial de Clubes / Intercontinental", count: 9, tier: "gold" },
+                    { name: "Copa del Rey", count: 20, tier: "emerald" }
+                ]
+            },
+            {
+                id: "fc-barcelona",
+                name: "FC Barcelona",
+                nickname: "Culés / Blaugranas",
+                confederation: "Europa",
+                league: "LaLiga (España)",
+                country: "España",
+                city: "Barcelona",
+                founded: 1899,
+                stadium: "Spotify Camp Nou",
+                capacity: "105,000 esp.",
+                colorsText: "Azul y Grana",
+                colorsHex: ["#004D98", "#A50044", "#EDBB00"],
+                crestPattern: "stripes",
+                mainTrophyBadge: "5 UEFA Champions League",
+                legend: "Lionel Messi / Johan Cruyff",
+                history: "Bajo el lema 'Més que un club', revolucionó el fútbol moderno con el juego de posición y La Masia, conquistando el histórico Sextete en 2009.",
+                trophies: [
+                    { name: "UEFA Champions League", count: 5, tier: "gold" },
+                    { name: "LaLiga Española", count: 27, tier: "emerald" },
+                    { name: "Copa del Rey", count: 31, tier: "emerald" },
+                    { name: "Mundial de Clubes FIFA", count: 3, tier: "gold" }
+                ]
+            },
+            {
+                id: "manchester-city",
+                name: "Manchester City",
+                nickname: "The Citizens / Sky Blues",
+                confederation: "Europa",
+                league: "Premier League (Inglaterra)",
+                country: "Inglaterra",
+                city: "Mánchester",
+                founded: 1880,
+                stadium: "Etihad Stadium",
+                capacity: "53,400 esp.",
+                colorsText: "Azul Celeste y Blanco",
+                colorsHex: ["#6CABDD", "#FFFFFF", "#1C2C5B"],
+                crestPattern: "solid",
+                mainTrophyBadge: "10 Premier League & Triplete",
+                legend: "Sergio 'Kun' Agüero / Kevin De Bruyne",
+                history: "Protagonista de la era más dominante en Inglaterra durante la última década, culminando con el histórico Triplete continental bajo la dirección de Pep Guardiola en 2023.",
+                trophies: [
+                    { name: "Premier League / Primera División", count: 10, tier: "emerald" },
+                    { name: "UEFA Champions League", count: 1, tier: "gold" },
+                    { name: "FA Cup", count: 7, tier: "emerald" },
+                    { name: "Mundial de Clubes FIFA", count: 1, tier: "gold" }
+                ]
+            },
+            {
+                id: "liverpool-fc",
+                name: "Liverpool FC",
+                nickname: "The Reds",
+                confederation: "Europa",
+                league: "Premier League (Inglaterra)",
+                country: "Inglaterra",
+                city: "Liverpool",
+                founded: 1892,
+                stadium: "Anfield",
+                capacity: "61,276 esp.",
+                colorsText: "Rojo Carmesí",
+                colorsHex: ["#C8102E", "#00B2A9", "#F6EB61"],
+                crestPattern: "solid",
+                mainTrophyBadge: "6 UEFA Champions League",
+                legend: "Steven Gerrard / Kenny Dalglish",
+                history: "Famoso por la mística de Anfield y su himno 'You'll Never Walk Alone', es el club inglés más exitoso en competiciones europeas con 6 Copas de Europa.",
+                trophies: [
+                    { name: "UEFA Champions League", count: 6, tier: "gold" },
+                    { name: "Primera División / Premier League", count: 19, tier: "emerald" },
+                    { name: "FA Cup", count: 8, tier: "emerald" },
+                    { name: "Copa de la UEFA / Europa League", count: 3, tier: "gold" }
+                ]
+            },
+            {
+                id: "bayern-munich",
+                name: "FC Bayern Múnich",
+                nickname: "Los Bávaros / Die Roten",
+                confederation: "Europa",
+                league: "Bundesliga (Alemania)",
+                country: "Alemania",
+                city: "Múnich",
+                founded: 1900,
+                stadium: "Allianz Arena",
+                capacity: "75,024 esp.",
+                colorsText: "Rojo y Blanco",
+                colorsHex: ["#DC052D", "#FFFFFF", "#0066B2"],
+                crestPattern: "diamonds",
+                mainTrophyBadge: "6 Champions & 33 Bundesligas",
+                legend: "Franz Beckenbauer / Gerd Müller",
+                history: "El gigante indiscutible del fútbol alemán y uno de los dos únicos clubes europeos en haber conquistado el Sextete perfecto de títulos en una misma temporada (2020).",
+                trophies: [
+                    { name: "Bundesliga Alemana", count: 33, tier: "emerald" },
+                    { name: "UEFA Champions League", count: 6, tier: "gold" },
+                    { name: "Copa de Alemania (DFB-Pokal)", count: 20, tier: "emerald" },
+                    { name: "Mundial de Clubes / Intercontinental", count: 4, tier: "gold" }
+                ]
+            },
+            {
+                id: "psg",
+                name: "Paris Saint-Germain",
+                nickname: "Les Parisiens / Rouge-et-Bleu",
+                confederation: "Europa",
+                league: "Ligue 1 (Francia)",
+                country: "Francia",
+                city: "París",
+                founded: 1970,
+                stadium: "Parc des Princes",
+                capacity: "47,929 esp.",
+                colorsText: "Azul Marino, Rojo y Blanco",
+                colorsHex: ["#004170", "#DA291C", "#FFFFFF"],
+                crestPattern: "center-stripe",
+                mainTrophyBadge: "12 Ligue 1 (Récord de Francia)",
+                legend: "Kylian Mbappé / Zlatan Ibrahimović",
+                history: "El club más laureado de Francia y símbolo de la capital parisina, hogar de algunas de las mayores estrellas del fútbol contemporáneo.",
+                trophies: [
+                    { name: "Ligue 1 de Francia", count: 12, tier: "emerald" },
+                    { name: "Copa de Francia", count: 15, tier: "emerald" },
+                    { name: "Recopa de Europa", count: 1, tier: "gold" },
+                    { name: "Supercopa de Francia", count: 12, tier: "emerald" }
+                ]
+            },
+            {
+                id: "boca-juniors",
+                name: "CA Boca Juniors",
+                nickname: "Xeneizes / La Mitad Más Uno",
+                confederation: "Sudamérica",
+                league: "Liga Profesional (Argentina)",
+                country: "Argentina",
+                city: "Buenos Aires",
+                founded: 1905,
+                stadium: "La Bombonera",
+                capacity: "54,000 esp.",
+                colorsText: "Azul y Oro",
+                colorsHex: ["#0033A0", "#F3B229"],
+                crestPattern: "horizontal-band",
+                mainTrophyBadge: "6 Copa Libertadores & 3 Intercontinentales",
+                legend: "Juan Román Riquelme / Diego Maradona",
+                history: "Nacido en el barrio de La Boca, es uno de los clubes más populares y ganadores de América, célebre por la atmósfera vibrante de La Bombonera y sus gestas intercontinentales.",
+                trophies: [
+                    { name: "CONMEBOL Libertadores", count: 6, tier: "gold" },
+                    { name: "Copa Intercontinental", count: 3, tier: "gold" },
+                    { name: "Primera División Argentina", count: 35, tier: "emerald" },
+                    { name: "CONMEBOL Sudamericana", count: 2, tier: "gold" }
+                ]
+            },
+            {
+                id: "river-plate",
+                name: "CA River Plate",
+                nickname: "Los Millonarios / La Banda",
+                confederation: "Sudamérica",
+                league: "Liga Profesional (Argentina)",
+                country: "Argentina",
+                city: "Buenos Aires",
+                founded: 1901,
+                stadium: "Mâs Monumental",
+                capacity: "84,567 esp.",
+                colorsText: "Blanco con Banda Roja",
+                colorsHex: ["#FFFFFF", "#E30613", "#111111"],
+                crestPattern: "diagonal",
+                mainTrophyBadge: "4 Copa Libertadores & 38 Ligas",
+                legend: "Ángel Labruna / Enzo Francescoli",
+                history: "Máximo ganador de ligas locales en Argentina y cantera histórica de campeones del mundo, reconocido mundialmente por su fútbol ofensivo y su imponente estadio Monumental.",
+                trophies: [
+                    { name: "CONMEBOL Libertadores", count: 4, tier: "gold" },
+                    { name: "Primera División Argentina", count: 38, tier: "emerald" },
+                    { name: "Copa Intercontinental", count: 1, tier: "gold" },
+                    { name: "CONMEBOL Sudamericana", count: 1, tier: "gold" }
+                ]
+            },
+            {
+                id: "flamengo",
+                name: "CR Flamengo",
+                nickname: "Mengão / O Mais Querido",
+                confederation: "Sudamérica",
+                league: "Brasileirão Série A (Brasil)",
+                country: "Brasil",
+                city: "Río de Janeiro",
+                founded: 1895,
+                stadium: "Maracanã",
+                capacity: "78,838 esp.",
+                colorsText: "Rojo y Negro (Rubro-Negro)",
+                colorsHex: ["#C52613", "#111111"],
+                crestPattern: "hoops",
+                mainTrophyBadge: "3 Copa Libertadores & 1 Intercontinental",
+                legend: "Zico / Gabriel Barbosa",
+                history: "Con más de 40 millones de aficionados, es la institución más popular de Brasil y una potencia continental que brilla en el mítico estadio Maracanã.",
+                trophies: [
+                    { name: "CONMEBOL Libertadores", count: 3, tier: "gold" },
+                    { name: "Campeonato Brasileño (Série A)", count: 8, tier: "emerald" },
+                    { name: "Copa Intercontinental", count: 1, tier: "gold" },
+                    { name: "Copa de Brasil", count: 5, tier: "emerald" }
+                ]
+            },
+            {
+                id: "ldu-quito",
+                name: "Liga Deportiva Universitaria",
+                nickname: "LDU Quito / Los Albos / Rey de Copas",
+                confederation: "Sudamérica",
+                league: "LigaPro (Ecuador)",
+                country: "Ecuador",
+                city: "Quito",
+                founded: 1930,
+                stadium: "Rodrigo Paz Delgado",
+                capacity: "41,575 esp.",
+                colorsText: "Blanco y Azul Marino",
+                colorsHex: ["#FFFFFF", "#0F294A", "#D90429"],
+                crestPattern: "solid",
+                mainTrophyBadge: "1 Libertadores & 2 Sudamericanas",
+                legend: "José Francisco Cevallos / Edgardo Bauza",
+                history: "El primer y único club ecuatoriano en conquistar la Copa Libertadores (2008), además de ganar dos Copas Sudamericanas y dos Recopas, convirtiéndose en el 'Rey de Copas' de Ecuador.",
+                trophies: [
+                    { name: "CONMEBOL Libertadores", count: 1, tier: "gold" },
+                    { name: "CONMEBOL Sudamericana", count: 2, tier: "gold" },
+                    { name: "CONMEBOL Recopa", count: 2, tier: "gold" },
+                    { name: "Serie A de Ecuador", count: 13, tier: "emerald" }
+                ]
+            },
+            {
+                id: "independiente-del-valle",
+                name: "Independiente del Valle",
+                nickname: "IDV / Los Negriazules / Matagigantes",
+                confederation: "Sudamérica",
+                league: "LigaPro (Ecuador)",
+                country: "Ecuador",
+                city: "Sangolquí (Quito)",
+                founded: 1958,
+                stadium: "Banco Guayaquil",
+                capacity: "12,000 esp.",
+                colorsText: "Negro y Azul",
+                colorsHex: ["#0B0F19", "#0066CC", "#EC4899"],
+                crestPattern: "stripes",
+                mainTrophyBadge: "2 Sudamericanas & 1 Recopa",
+                legend: "Moisés Caicedo / Cristian Pellerano",
+                history: "Modelo de gestión deportiva y formación de talentos en Sudamérica. Conocido como el 'Matagigantes' tras eliminar a colosos del continente y conquistar múltiples títulos internacionales.",
+                trophies: [
+                    { name: "CONMEBOL Sudamericana", count: 2, tier: "gold" },
+                    { name: "CONMEBOL Recopa", count: 1, tier: "gold" },
+                    { name: "Serie A de Ecuador", count: 1, tier: "emerald" },
+                    { name: "Copa Ecuador", count: 1, tier: "emerald" }
+                ]
+            },
+            {
+                id: "penarol",
+                name: "CA Peñarol",
+                nickname: "Carboneros / Aurinegros / Manya",
+                confederation: "Sudamérica",
+                league: "Campeonato Uruguayo (Uruguay)",
+                country: "Uruguay",
+                city: "Montevideo",
+                founded: 1891,
+                stadium: "Campeón del Siglo",
+                capacity: "40,700 esp.",
+                colorsText: "Amarillo y Negro",
+                colorsHex: ["#FACC15", "#111111"],
+                crestPattern: "stripes",
+                mainTrophyBadge: "5 Libertadores & 3 Intercontinentales",
+                legend: "Alberto Spencer / Fernando Morena",
+                history: "Elegido por la IFFHS como el Mejor Club Sudamericano del Siglo XX. Primer campeón de la Copa Libertadores en 1960 y triple campeón del mundo.",
+                trophies: [
+                    { name: "CONMEBOL Libertadores", count: 5, tier: "gold" },
+                    { name: "Copa Intercontinental", count: 3, tier: "gold" },
+                    { name: "Campeonato Uruguayo", count: 51, tier: "emerald" },
+                    { name: "Supercopa de Campeones Intercontinentales", count: 1, tier: "gold" }
+                ]
+            }
+        ];
+
+        // Estado de la aplicación
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Referencias al DOM
+        const clubsGrid = document.getElementById('clubsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const resultsStatus = document.getElementById('resultsStatus');
+        const emptyState = document.getElementById('emptyState');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+        // Referencias al Modal
+        const clubModal = document.getElementById('clubModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        /**
+         * Genera un escudo SVG personalizado con los colores y patrón de cada club
+         */
+        function generateClubCrestSVG(club, sizeClass = "w-14 h-14") {
+            const c1 = club.colorsHex[0] || '#10b981';
+            const c2 = club.colorsHex[1] || '#fbbf24';
+            const initials = club.name
+                .replace(/^(FC|CA|CR|CF)\s+/i, '')
+                .split(' ')
+                .slice(0, 2)
+                .map(w => w[0])
+                .join('')
+                .toUpperCase();
+
+            // ID único para el clipPath del escudo
+            const clipId = `shield-${club.id}-${Math.random().toString(36).substr(2, 5)}`;
+
+            let patternContent = `<rect width="100" height="100" fill="${c1}" />`;
+            
+            if (club.crestPattern === 'stripes') {
+                patternContent = `
+                    <rect width="100" height="100" fill="${c1}" />
+                    <rect x="20" width="15" height="100" fill="${c2}" />
+                    <rect x="50" width="15" height="100" fill="${c2}" />
+                    <rect x="80" width="15" height="100" fill="${c2}" />
+                `;
+            } else if (club.crestPattern === 'diagonal') {
+                patternContent = `
+                    <rect width="100" height="100" fill="${c1}" />
+                    <polygon points="0,0 28,0 100,72 100,100 72,100 0,28" fill="${c2}" />
+                `;
+            } else if (club.crestPattern === 'horizontal-band') {
+                patternContent = `
+                    <rect width="100" height="100" fill="${c1}" />
+                    <rect y="34" width="100" height="32" fill="${c2}" />
+                `;
+            } else if (club.crestPattern === 'hoops') {
+                patternContent = `
+                    <rect width="100" height="100" fill="${c1}" />
+                    <rect y="20" width="100" height="16" fill="${c2}" />
+                    <rect y="52" width="100" height="16" fill="${c2}" />
+                    <rect y="82" width="100" height="18" fill="${c2}" />
+                `;
+            } else if (club.crestPattern === 'center-stripe') {
+                patternContent = `
+                    <rect width="100" height="100" fill="${c1}" />
+                    <rect x="35" width="30" height="100" fill="${c2}" />
+                `;
+            } else if (club.crestPattern === 'diamonds') {
+                patternContent = `
+                    <rect width="100" height="100" fill="${c1}" />
+                    <polygon points="50,15 80,50 50,85 20,50" fill="${c2}" opacity="0.9" />
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 100 110" class="${sizeClass} drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="${clipId}">
+                            <path d="M50 5 L90 20 V55 C90 82 50 104 50 104 C50 104 10 82 10 55 V20 L50 5 Z" />
+                        </clipPath>
+                    </defs>
+                    <!-- Fondo del escudo con patrón -->
+                    <g clip-path="url(#${clipId})">
+                        ${patternContent}
+                        <!-- Sombreado sutil 3D -->
+                        <rect width="100" height="110" fill="url(#grad-${clipId})" opacity="0.25" />
+                    </g>
+                    <!-- Borde dorado/metálico -->
+                    <path d="M50 5 L90 20 V55 C90 82 50 104 50 104 C50 104 10 82 10 55 V20 L50 5 Z" 
+                          fill="none" stroke="#fbbf24" stroke-width="4.5" />
+                    <!-- Círculo central con iniciales -->
+                    <circle cx="50" cy="52" r="21" fill="#040d08" stroke="#fbbf24" stroke-width="2.5" />
+                    <text x="50" y="58" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-weight="700" font-size="18" letter-spacing="1">
+                        ${initials}
+                    </text>
+                </svg>
+            `;
+        }
+
+        /**
+         * Renderiza las tarjetas en el grid según filtros activos
+         */
+        function renderClubs() {
+            const term = currentSearch.toLowerCase().trim();
+
+            const filtered = clubsData.filter(club => {
+                const matchesConf = currentFilter === 'all' || club.confederation === currentFilter;
+                const matchesSearch = !term || 
+                    club.name.toLowerCase().includes(term) ||
+                    club.country.toLowerCase().includes(term) ||
+                    club.city.toLowerCase().includes(term) ||
+                    club.stadium.toLowerCase().includes(term) ||
+                    club.legend.toLowerCase().includes(term) ||
+                    club.nickname.toLowerCase().includes(term);
+
+                return matchesConf && matchesSearch;
+            });
+
+            // Actualizar texto de estado
+            resultsStatus.innerHTML = `Mostrando <span class="text-white font-semibold">${filtered.length}</span> ${filtered.length === 1 ? 'club destacado' : 'clubes destacados'}`;
+
+            if (filtered.length === 0) {
+                clubsGrid.innerHTML = '';
+                clubsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            clubsGrid.classList.remove('hidden');
+
+            clubsGrid.innerHTML = filtered.map(club => {
+                const isEurope = club.confederation === 'Europa';
+                const badgeStyle = isEurope 
+                    ? 'bg-emerald-950/90 text-emerald-300 border-emerald-700/50' 
+                    : 'bg-gold-500/15 text-gold-400 border-gold-500/40';
+
+                const colorDots = club.colorsHex.map(hex => 
+                    `<span class="w-3.5 h-3.5 rounded-full border border-white/40 shadow-sm" style="background-color: ${hex};"></span>`
+                ).join('');
+
+                return `
+                    <article 
+                        onclick="openClubModal('${club.id}')"
+                        class="group relative bg-pitch-900/90 hover:bg-pitch-800/95 border border-emerald-800/50 hover:border-gold-400/70 rounded-3xl p-6 transition-all duration-300 cursor-pointer shadow-lg hover:shadow-2xl hover:shadow-emerald-950/80 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+                    >
+                        <!-- Brillo sutil superior en hover -->
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+                        <div>
+                            <!-- Cabecera de tarjeta: Escudo + Etiqueta Confederación -->
+                            <div class="flex items-start justify-between gap-4 mb-5">
+                                <div class="p-2 bg-pitch-950/90 rounded-2xl border border-emerald-800/60 group-hover:scale-105 transition-transform">
+                                    ${generateClubCrestSVG(club, 'w-14 h-14')}
+                                </div>
+                                <div class="flex flex-col items-end gap-1.5">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${badgeStyle}">
+                                        ${club.confederation}
+                                    </span>
+                                    <span class="text-xs text-slate-400 font-medium">Fund. ${club.founded}</span>
+                                </div>
+                            </div>
+
+                            <!-- Nombre del Club y País -->
+                            <div class="mb-4">
+                                <h3 class="font-display text-2xl font-bold uppercase text-white group-hover:text-gold-400 transition-colors tracking-tight">
+                                    ${club.name}
+                                </h3>
+                                <p class="text-xs text-emerald-400 font-medium mt-0.5 flex items-center gap-1.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                    ${club.city}, ${club.country}
+                                </p>
+                            </div>
+
+                            <!-- Detalles Rápidos: Estadio y Colores -->
+                            <div class="space-y-2.5 text-sm border-t border-emerald-800/40 pt-4 mb-5">
+                                <div class="flex items-center justify-between text-slate-300">
+                                    <span class="text-slate-400 text-xs flex items-center gap-1.5">
+                                        <i data-lucide="landmark" class="w-3.5 h-3.5 text-emerald-500"></i> Estadio
+                                    </span>
+                                    <span class="font-medium text-right truncate max-w-[165px]">${club.stadium}</span>
+                                </div>
+                                <div class="flex items-center justify-between text-slate-300">
+                                    <span class="text-slate-400 text-xs flex items-center gap-1.5">
+                                        <i data-lucide="palette" class="w-3.5 h-3.5 text-emerald-500"></i> Colores
+                                    </span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs text-slate-300">${club.colorsText.split(' ')[0]}</span>
+                                        <div class="flex -space-x-1">${colorDots}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pie de tarjeta: Título principal y botón de acción -->
+                        <div class="pt-3 border-t border-emerald-800/40 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 text-xs font-semibold text-gold-400 truncate">
+                                <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                                <span class="truncate">${club.mainTrophyBadge}</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 group-hover:translate-x-1 transition-transform shrink-0">
+                                Ver más <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Re-inicializar iconos de Lucide en los elementos recién creados
+            lucide.createIcons();
+        }
+
+        /**
+         * Abre el modal con los detalles completos del club seleccionado
+         */
+        function openClubModal(clubId) {
+            const club = clubsData.find(c => c.id === clubId);
+            if (!club) return;
+
+            // Poblar información básica
+            document.getElementById('modalCrest').innerHTML = generateClubCrestSVG(club, 'w-20 h-20 sm:w-24 sm:h-24');
+            document.getElementById('modalConfederation').textContent = club.confederation;
+            document.getElementById('modalLeague').textContent = club.league;
+            document.getElementById('modalClubName').textContent = club.name;
+            document.getElementById('modalNickname').textContent = `"${club.nickname}"`;
+            document.getElementById('modalHistory').textContent = club.history;
+            document.getElementById('modalLocation').textContent = `${club.city}, ${club.country}`;
+            document.getElementById('modalFounded').textContent = `Año ${club.founded}`;
+            document.getElementById('modalStadium').textContent = club.stadium;
+            document.getElementById('modalCapacity').textContent = club.capacity;
+            document.getElementById('modalColorsText').textContent = club.colorsText;
+            document.getElementById('modalLegend').textContent = club.legend;
+
+            // Color ambiental en la cabecera del modal
+            document.getElementById('modalGlow').style.backgroundColor = club.colorsHex[0];
+
+            // Muestras de colores
+            document.getElementById('modalColorSwatches').innerHTML = club.colorsHex.map(hex => `
+                <span class="w-7 h-7 rounded-full border-2 border-pitch-900 shadow-md" style="background-color: ${hex};" title="${hex}"></span>
+            `).join('');
+
+            // Palmarés detallado
+            document.getElementById('modalTrophies').innerHTML = club.trophies.map(trophy => {
+                const isGold = trophy.tier === 'gold';
+                return `
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl bg-pitch-950/90 border ${isGold ? 'border-gold-500/40' : 'border-emerald-800/50'}">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl ${isGold ? 'bg-gold-500/20 text-gold-400' : 'bg-emerald-500/15 text-emerald-400'} flex items-center justify-center shrink-0">
+                                <i data-lucide="trophy" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-sm font-medium text-slate-200">${trophy.name}</span>
+                        </div>
+                        <span class="font-display text-xl font-bold ${isGold ? 'text-gold-400' : 'text-emerald-400'} pl-2">
+                            ${trophy.count}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            // Mostrar modal y bloquear scroll del body
+            clubModal.classList.remove('hidden');
+            clubModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            lucide.createIcons();
+        }
+
+        /**
+         * Cierra el modal de detalles
+         */
+        function closeClubModal() {
+            clubModal.classList.add('hidden');
+            clubModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Eventos de búsqueda
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            if (currentSearch.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderClubs();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            searchInput.focus();
+            renderClubs();
+        });
+
+        // Eventos de botones de filtro
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estilos activos
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-600', 'text-white', 'shadow-md', 'shadow-emerald-950');
+                    b.classList.add('bg-pitch-950', 'text-slate-300', 'border', 'border-emerald-800/50');
+                });
+                btn.classList.remove('bg-pitch-950', 'text-slate-300', 'border', 'border-emerald-800/50');
+                btn.classList.add('bg-emerald-600', 'text-white', 'shadow-md', 'shadow-emerald-950');
+
+                currentFilter = btn.dataset.filter;
+                renderClubs();
+            });
+        });
+
+        // Restablecer filtros desde estado vacío
+        resetFiltersBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            filterBtns[0].click();
+        });
+
+        // Eventos para cerrar modal
+        closeModalBtn.addEventListener('click', closeClubModal);
+        modalBackdrop.addEventListener('click', closeClubModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !clubModal.classList.contains('hidden')) {
+                closeClubModal();
+            }
+        });
+
+        // Inicialización al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Actualizar contadores dinámicamente
+            document.getElementById('count-all').textContent = clubsData.length;
+            document.getElementById('count-europa').textContent = clubsData.filter(c => c.confederation === 'Europa').length;
+            document.getElementById('count-sudamerica').textContent = clubsData.filter(c => c.confederation === 'Sudamérica').length;
+
+            renderClubs();
+            lucide.createIcons();
+        });
+    </script>
 </body>
 </html>
