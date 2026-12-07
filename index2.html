@@ -1,11 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>El Mundo del Fútbol</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            color: #222;
+        }
+
+        header {
+            background: #063b27;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: #092e20;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #42e88a;
+        }
+
+        .portada {
+            background: linear-gradient(#0008, #0008),
+            url("https://images.unsplash.com/photo-1522778119026-d647f0596c20");
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .portada h2 {
+            font-size: 42px;
+        }
+
+        .contenedor {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .equipos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .tarjeta {
+            background: white;
+            width: 250px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #0002;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+        }
+
+        .tarjeta img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta h3 {
+            color: #063b27;
+            margin-bottom: 10px;
+        }
+
+        .informacion {
+            background: white;
+            padding: 35px;
+            margin: 30px auto;
+            max-width: 900px;
+            border-radius: 12px;
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        footer {
+            background: #063b27;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <header>
+        <h1>⚽ EL MUNDO DEL FÚTBOL</h1>
+        <p>Conoce a los equipos más importantes del mundo</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#equipos">Equipos</a>
+        <a href="#historia">Historia</a>
+    </nav>
+
+    <section class="portada" id="inicio">
+        <div>
+            <h2>La pasión del fútbol</h2>
+            <p>Una pasión que une al mundo entero</p>
+        </div>
+    </section>
+
+    <section class="contenedor" id="equipos">
+        <h2>Equipos destacados</h2>
+        <p>Estos son algunos de los clubes más reconocidos del fútbol.</p>
+
+        <div class="equipos">
+
+            <div class="tarjeta">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg">
+                <h3>Real Madrid</h3>
+                <p>País: España</p>
+                <p>Estadio: Santiago Bernabéu</p>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg">
+                <h3>FC Barcelona</h3>
+                <p>País: España</p>
+                <p>Estadio: Spotify Camp Nou</p>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg">
+                <h3>Manchester City</h3>
+                <p>País: Inglaterra</p>
+                <p>Estadio: Etihad Stadium</p>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://upload.wikimedia.org/wikipedia/en/8/8f/FC_Bayern_München_logo_%282024%29.svg">
+                <h3>Bayern Múnich</h3>
+                <p>País: Alemania</p>
+                <p>Estadio: Allianz Arena</p>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg">
+                <h3>Liverpool</h3>
+                <p>País: Inglaterra</p>
+                <p>Estadio: Anfield</p>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://upload.wikimedia.org/wikipedia/en/3/35/Arsenal_FC.svg">
+                <h3>Arsenal</h3>
+                <p>País: Inglaterra</p>
+                <p>Estadio: Emirates Stadium</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="informacion" id="historia">
+        <h2>¿Qué es el fútbol?</h2>
+        <p>
+            El fútbol es uno de los deportes más populares del mundo.
+            Se juega entre dos equipos de once jugadores y su objetivo
+            es marcar goles en la portería del equipo contrario.
+        </p>
+
+        <p>
+            Los equipos representan ciudades, países y comunidades.
+            Sus aficionados los apoyan en cada partido, creando una
+            gran pasión por este deporte.
+        </p>
+    </section>
+
+    <footer>
+        <p>⚽ El Mundo del Fútbol | 2026</p>
+        <p>Todos los derechos reservados</p>
+    </footer>
+
 </body>
 </html>
